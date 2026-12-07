@@ -19,7 +19,12 @@ the mail you most need to chase is usually the mail that has waited longest. Cha
 It does not write emails and it does not read them. To see the list without waiting for
 8am, ask Claude Code: *"what do I need to follow up on?"*
 
-**To install it: give this folder to Claude Code and say "follow SETUP.md".**
+**To install it:** open Claude Code on the Mac and say *"clone
+https://github.com/Sidhatescode/followup-agent and follow its SETUP.md"*. Takes about ten
+minutes. See [SETUP.md](SETUP.md).
+
+**To update it later:** `cd ~/followup-agent && git pull`. Your `memory.md` is untracked, so
+a pull never touches it.
 
 ## The files
 

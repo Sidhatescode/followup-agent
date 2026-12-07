@@ -1,21 +1,25 @@
 # Setting this up
 
-Give this folder and this file to Claude Code on the Mac that runs Apple Mail, and say:
-**"follow SETUP.md."** It will do the steps below. They take about ten minutes, most of
-it waiting for one permission dialog.
+On the Mac that runs Apple Mail, open Claude Code and say: **"clone
+https://github.com/Sidhatescode/followup-agent and follow its SETUP.md."**
+
+It will do the steps below. They take about ten minutes, most of it waiting for one
+permission dialog that a real person has to click.
 
 You need: a Mac, Apple Mail set up with the account you send from, and Claude Code.
 
 ---
 
-## 1. Put the folder in place
+## 1. Get it and put it in place
 
 ```bash
-mkdir -p ~/followup-agent
-cp -R ./* ~/followup-agent/
-cd ~/followup-agent
-cp -n memory.example.md memory.md
-chmod +x followups.py run.sh set-flag.sh
+cd ~ && git clone https://github.com/Sidhatescode/followup-agent.git
+```
+
+The clone above already puts it at `~/followup-agent`. Then:
+
+```bash
+cd ~/followup-agent && cp -n memory.example.md memory.md && chmod +x followups.py run.sh set-flag.sh
 ```
 
 `memory.md` is yours and is never overwritten by an update. `memory.example.md` is just the
