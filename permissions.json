@@ -1,0 +1,33 @@
+{
+  "_comment": "Merge the permissions block below into ~/.claude/settings.json on the target Mac. This is what actually stops anything reading an email body: it is checked by Claude Code before the model runs, so it does not depend on the agent's instructions. Replace USERNAME with the short user name (run `whoami`).",
+
+  "permissions": {
+    "allow": [
+      "Bash(cd ~/followup-agent && osascript scan-flagged.applescript | ./followups.py)",
+      "Bash(cd ~/followup-agent && osascript scan-flagged.applescript | ./followups.py --tsv)",
+      "Bash(cd ~/followup-agent && ./set-flag.sh:*)",
+      "Bash(cd ~/followup-agent && ./run.sh)",
+      "Read(//Users/USERNAME/followup-agent/**)",
+      "Edit(//Users/USERNAME/followup-agent/memory.md)"
+    ],
+    "deny": [
+      "Bash(osascript:*)",
+      "Bash(open:*)",
+      "Bash(curl:*)",
+      "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(perl:*)",
+      "Bash(ruby:*)",
+      "Bash(node:*)",
+      "Bash(sqlite3:*)",
+      "Bash(grep:*)",
+      "Bash(cat:*)",
+      "Bash(find:*)",
+      "Read(//Users/USERNAME/Library/Mail/**)",
+      "Read(//Users/USERNAME/Library/Containers/com.apple.mail/**)",
+      "Read(//Users/USERNAME/Library/Group Containers/group.com.apple.mail/**)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}

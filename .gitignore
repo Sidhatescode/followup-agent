@@ -1,0 +1,9 @@
+# Yours, not the tool's. Created from memory.example.md on first setup.
+memory.md
+
+# Local state and logs
+run.log
+replies-cache.tsv
+followups.command
+
+.DS_Store

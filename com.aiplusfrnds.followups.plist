@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.aiplusfrnds.followups</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <!-- EDIT: full path to run.sh on the target Mac -->
+    <string>/Users/CHANGEME/followup-agent/run.sh</string>
+    <string>--send</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- EDIT: the address the morning nudge is sent to -->
+    <key>FOLLOWUP_TO</key>
+    <string>CHANGEME@example.com</string>
+    <key>PATH</key>
+    <string>/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/homebrew/bin</string>
+  </dict>
+
+  <!-- 08:00 every day. If the Mac was asleep at 08:00, launchd runs it on wake. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>8</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/followups.out</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/followups.err</string>
+</dict>
+</plist>
